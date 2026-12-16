@@ -19,7 +19,7 @@ jobs:
   validate:
     uses: croct-tech/github-workflows/.github/workflows/php-validations.yml@master
     secrets:
-      REPMAN_TOKEN: ${{ secrets.REPMAN_TOKEN }}
+      PRIVATE_PHP_PACKAGES_TOKEN: ${{ secrets.PRIVATE_PHP_PACKAGES_TOKEN }}
 
   sniffs:
     runs-on: ubuntu-latest
@@ -50,7 +50,7 @@ jobs:
         env:
           COMPOSER_CACHE_DIR: ${{ github.workspace }}/.cache
         run: |-
-          composer config --global --auth http-basic.croct.repo.repman.io token "${{ secrets.REPMAN_TOKEN }}"
+          composer config --global --auth http-basic.croct.repo.repman.io token "${{ secrets.PRIVATE_PHP_PACKAGES_TOKEN }}"
           composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader
 
       - run: ./run-sniffs-tests.sh
