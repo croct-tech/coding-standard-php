@@ -17,9 +17,7 @@ concurrency:
 
 jobs:
   validate:
-    uses: croct-tech/github-workflows/.github/workflows/php-validations.yml@master
-    secrets:
-      PRIVATE_PHP_PACKAGES_TOKEN: ${{ secrets.PRIVATE_PHP_PACKAGES_TOKEN }}
+    uses: croct-tech/shared-public-configs/.github/workflows/php-validations.yml@master
 
   sniffs:
     runs-on: ubuntu-latest
@@ -49,8 +47,6 @@ jobs:
       - name: Install dependencies
         env:
           COMPOSER_CACHE_DIR: ${{ github.workspace }}/.cache
-        run: |-
-          composer config --global --auth http-basic.croct.repo.repman.io token "${{ secrets.PRIVATE_PHP_PACKAGES_TOKEN }}"
-          composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader
+        run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader
 
       - run: ./run-sniffs-tests.sh
